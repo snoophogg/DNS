@@ -1,0 +1,6 @@
+# Secrets
+.env
+
+# Runtime data directories
+adguard/
+wireguard/

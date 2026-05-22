@@ -1,0 +1,168 @@
+networks:
+  dns_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
+
+volumes:
+  # ── Persistent data (managed by Docker) ──────────────────────────────────────
+  prometheus_data:
+  grafana_data:
+
+  # ── Config dirs (local bind-backed, paths set here) ──────────────────────────
+  # mkdir -p adguard/work adguard/conf wireguard
+  unbound_config:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${PWD}/unbound
+
+  adguard_work:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${PWD}/adguard/work
+
+  adguard_conf:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${PWD}/adguard/conf
+
+  wireguard_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${PWD}/wireguard
+
+  prometheus_config:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${PWD}/prometheus
+
+  grafana_provisioning:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${PWD}/grafana/provisioning
+
+services:
+
+  # ── Recursive resolver (no upstream dependency) ───────────────────────────
+  unbound:
+    image: mvance/unbound:latest
+    container_name: unbound
+    networks:
+      dns_net:
+        ipv4_address: 172.20.0.2
+    volumes:
+      - unbound_config:/etc/unbound/custom.conf.d:ro
+    restart: unless-stopped
+
+  # ── DNS filter / parental controls / ad blocker ───────────────────────────
+  adguardhome:
+    image: adguard/adguardhome:latest
+    container_name: adguardhome
+    networks:
+      dns_net:
+        ipv4_address: 172.20.0.3
+    ports:
+      - "192.168.23.45:53:53/udp"
+      - "192.168.23.45:53:53/tcp"
+      - "3000:3000"   # first-run wizard (can be closed after setup)
+      - "8080:80"     # web UI after setup
+    volumes:
+      - adguard_work:/opt/adguardhome/work
+      - adguard_conf:/opt/adguardhome/conf
+    depends_on:
+      - unbound
+    restart: unless-stopped
+
+  # ── VPN — routes child's phone through home DNS when away ──────────────────
+  wg-easy:
+    image: ghcr.io/wg-easy/wg-easy:latest
+    container_name: wg-easy
+    networks:
+      dns_net:
+        ipv4_address: 172.20.0.4
+    environment:
+      - WG_HOST=${WG_HOST}
+      - PASSWORD_HASH=${WG_ADMIN_PASSWORD}
+      - WG_DEFAULT_DNS=172.20.0.3   # child's VPN traffic hits AdGuard
+      - WG_ALLOWED_IPS=0.0.0.0/0    # full tunnel — all traffic routed home
+    ports:
+      - "51820:51820/udp"
+      - "51821:51821/tcp"   # wg-easy web UI
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    sysctls:
+      - net.ipv4.ip_forward=1
+    volumes:
+      - wireguard_data:/etc/wireguard
+    restart: unless-stopped
+
+  # ── Prometheus exporter for AdGuard Home metrics ──────────────────────────
+  adguard-exporter:
+    image: ebrianne/adguard-exporter:latest
+    container_name: adguard-exporter
+    networks:
+      dns_net:
+        ipv4_address: 172.20.0.5
+    environment:
+      - adguard_protocol=http
+      - adguard_hostname=172.20.0.3
+      - adguard_port=80
+      - adguard_username=${ADGUARD_USERNAME}
+      - adguard_password=${ADGUARD_PASSWORD}
+      - server_port=9617
+      - interval=30s
+      - log_limit=10000
+    depends_on:
+      - adguardhome
+    restart: unless-stopped
+
+  # ── Metrics store ─────────────────────────────────────────────────────────
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    networks:
+      dns_net:
+        ipv4_address: 172.20.0.6
+    ports:
+      - "9090:9090"
+    volumes:
+      - prometheus_config:/etc/prometheus
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.retention.time=90d'
+    restart: unless-stopped
+
+  # ── Dashboards ────────────────────────────────────────────────────────────
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    networks:
+      dns_net:
+        ipv4_address: 172.20.0.7
+    ports:
+      - "3001:3000"   # access at http://localhost:3001
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_USER}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD}
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - grafana_provisioning:/etc/grafana/provisioning:ro
+    depends_on:
+      - prometheus
+    restart: unless-stopped
