@@ -4,131 +4,584 @@
   "schemaVersion": 38,
   "version": 1,
   "refresh": "30s",
-  "time": { "from": "now-24h", "to": "now" },
-  "tags": ["dns", "adguard"],
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "tags": [
+    "dns",
+    "adguard"
+  ],
   "panels": [
     {
       "id": 1,
       "type": "stat",
       "title": "Total Queries",
-      "gridPos": { "x": 0, "y": 0, "w": 4, "h": 4 },
-      "datasource": { "type": "prometheus", "uid": "${datasource}" },
-      "options": { "colorMode": "background", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
-      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "blue", "value": null }] } } },
-      "targets": [{ "expr": "adguard_num_dns_queries", "legendFormat": "Queries", "refId": "A" }]
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "expr": "adguard_num_dns_queries",
+          "legendFormat": "Queries",
+          "refId": "A"
+        }
+      ]
     },
     {
       "id": 2,
       "type": "stat",
       "title": "Blocked (Ads/Malware)",
-      "gridPos": { "x": 4, "y": 0, "w": 4, "h": 4 },
-      "datasource": { "type": "prometheus", "uid": "${datasource}" },
-      "options": { "colorMode": "background", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
-      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }] } } },
-      "targets": [{ "expr": "adguard_num_blocked_filtering", "legendFormat": "Blocked", "refId": "A" }]
+      "gridPos": {
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "expr": "adguard_num_blocked_filtering",
+          "legendFormat": "Blocked",
+          "refId": "A"
+        }
+      ]
     },
     {
       "id": 3,
       "type": "stat",
       "title": "Parental Control Blocks",
-      "gridPos": { "x": 8, "y": 0, "w": 4, "h": 4 },
-      "datasource": { "type": "prometheus", "uid": "${datasource}" },
-      "options": { "colorMode": "background", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
-      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "orange", "value": null }] } } },
-      "targets": [{ "expr": "adguard_num_replaced_parental", "legendFormat": "Parental", "refId": "A" }]
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "orange",
+                "value": null
+              }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "expr": "adguard_num_replaced_parental",
+          "legendFormat": "Parental",
+          "refId": "A"
+        }
+      ]
     },
     {
       "id": 4,
       "type": "stat",
       "title": "Block Rate",
-      "gridPos": { "x": 12, "y": 0, "w": 4, "h": 4 },
-      "datasource": { "type": "prometheus", "uid": "${datasource}" },
-      "options": { "colorMode": "background", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] }, "text": {} },
-      "fieldConfig": { "defaults": { "unit": "percentunit", "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "yellow", "value": 0.1 }, { "color": "red", "value": 0.3 }] } } },
-      "targets": [{ "expr": "adguard_num_blocked_filtering / adguard_num_dns_queries", "legendFormat": "Block Rate", "refId": "A" }]
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "text": {}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 0.1
+              },
+              {
+                "color": "red",
+                "value": 0.3
+              }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "expr": "adguard_num_blocked_filtering / adguard_num_dns_queries",
+          "legendFormat": "Block Rate",
+          "refId": "A"
+        }
+      ]
     },
     {
       "id": 5,
       "type": "stat",
       "title": "Avg Processing Time",
-      "gridPos": { "x": 16, "y": 0, "w": 4, "h": 4 },
-      "datasource": { "type": "prometheus", "uid": "${datasource}" },
-      "options": { "colorMode": "background", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
-      "fieldConfig": { "defaults": { "unit": "ms", "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "yellow", "value": 10 }, { "color": "red", "value": 50 }] } } },
-      "targets": [{ "expr": "adguard_avg_processing_time * 1000", "legendFormat": "ms", "refId": "A" }]
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 10
+              },
+              {
+                "color": "red",
+                "value": 50
+              }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "expr": "adguard_avg_processing_time * 1000",
+          "legendFormat": "ms",
+          "refId": "A"
+        }
+      ]
     },
     {
       "id": 6,
       "type": "stat",
       "title": "Safe Browsing Blocks",
-      "gridPos": { "x": 20, "y": 0, "w": 4, "h": 4 },
-      "datasource": { "type": "prometheus", "uid": "${datasource}" },
-      "options": { "colorMode": "background", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
-      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "purple", "value": null }] } } },
-      "targets": [{ "expr": "adguard_num_replaced_safebrowsing", "legendFormat": "Safe Browsing", "refId": "A" }]
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "purple",
+                "value": null
+              }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "expr": "adguard_num_replaced_safebrowsing",
+          "legendFormat": "Safe Browsing",
+          "refId": "A"
+        }
+      ]
     },
     {
       "id": 7,
       "type": "timeseries",
       "title": "DNS Queries Over Time",
-      "gridPos": { "x": 0, "y": 4, "w": 24, "h": 8 },
-      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
       "fieldConfig": {
-        "defaults": { "custom": { "lineWidth": 2, "fillOpacity": 10 } },
+        "defaults": {
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 10
+          }
+        },
         "overrides": [
-          { "matcher": { "id": "byName", "options": "Blocked" }, "properties": [{ "id": "color", "value": { "fixedColor": "red", "mode": "fixed" } }] },
-          { "matcher": { "id": "byName", "options": "Parental" }, "properties": [{ "id": "color", "value": { "fixedColor": "orange", "mode": "fixed" } }] },
-          { "matcher": { "id": "byName", "options": "Total" }, "properties": [{ "id": "color", "value": { "fixedColor": "blue", "mode": "fixed" } }] }
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Blocked"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "red",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Parental"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "orange",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Total"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "blue",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
         ]
       },
       "targets": [
-        { "expr": "adguard_num_dns_queries", "legendFormat": "Total", "refId": "A" },
-        { "expr": "adguard_num_blocked_filtering", "legendFormat": "Blocked", "refId": "B" },
-        { "expr": "adguard_num_replaced_parental", "legendFormat": "Parental", "refId": "C" },
-        { "expr": "adguard_num_replaced_safebrowsing", "legendFormat": "Safe Browsing", "refId": "D" }
+        {
+          "expr": "adguard_num_dns_queries",
+          "legendFormat": "Total",
+          "refId": "A"
+        },
+        {
+          "expr": "adguard_num_blocked_filtering",
+          "legendFormat": "Blocked",
+          "refId": "B"
+        },
+        {
+          "expr": "adguard_num_replaced_parental",
+          "legendFormat": "Parental",
+          "refId": "C"
+        },
+        {
+          "expr": "adguard_num_replaced_safebrowsing",
+          "legendFormat": "Safe Browsing",
+          "refId": "D"
+        }
       ]
     },
     {
       "id": 8,
       "type": "table",
       "title": "Top Queried Domains",
-      "gridPos": { "x": 0, "y": 12, "w": 8, "h": 10 },
-      "datasource": { "type": "prometheus", "uid": "${datasource}" },
-      "options": { "sortBy": [{ "displayName": "Queries", "desc": true }] },
-      "fieldConfig": { "defaults": { "custom": { "align": "left" } } },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 8,
+        "h": 10
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "options": {
+        "sortBy": [
+          {
+            "displayName": "Queries",
+            "desc": true
+          }
+        ]
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        }
+      },
       "transformations": [
-        { "id": "labelsToFields", "options": { "valueLabel": "domain" } },
-        { "id": "organize", "options": { "excludeByName": { "Time": true, "instance": true }, "renameByName": { "domain": "Domain", "Value": "Queries" } } }
+        {
+          "id": "labelsToFields",
+          "options": {
+            "valueLabel": "domain"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "instance": true
+            },
+            "renameByName": {
+              "domain": "Domain",
+              "Value": "Queries"
+            }
+          }
+        }
       ],
-      "targets": [{ "expr": "topk(20, adguard_top_queried_domains)", "legendFormat": "{{domain}}", "refId": "A", "instant": true }]
+      "targets": [
+        {
+          "expr": "topk(20, adguard_top_queried_domains)",
+          "legendFormat": "{{domain}}",
+          "refId": "A",
+          "instant": true
+        }
+      ]
     },
     {
       "id": 9,
       "type": "table",
       "title": "Top Blocked Domains",
-      "gridPos": { "x": 8, "y": 12, "w": 8, "h": 10 },
-      "datasource": { "type": "prometheus", "uid": "${datasource}" },
-      "options": { "sortBy": [{ "displayName": "Blocked", "desc": true }] },
-      "fieldConfig": { "defaults": { "custom": { "align": "left" } } },
+      "gridPos": {
+        "x": 8,
+        "y": 12,
+        "w": 8,
+        "h": 10
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "options": {
+        "sortBy": [
+          {
+            "displayName": "Blocked",
+            "desc": true
+          }
+        ]
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        }
+      },
       "transformations": [
-        { "id": "labelsToFields", "options": { "valueLabel": "domain" } },
-        { "id": "organize", "options": { "excludeByName": { "Time": true, "instance": true }, "renameByName": { "domain": "Domain", "Value": "Blocked" } } }
+        {
+          "id": "labelsToFields",
+          "options": {
+            "valueLabel": "domain"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "instance": true
+            },
+            "renameByName": {
+              "domain": "Domain",
+              "Value": "Blocked"
+            }
+          }
+        }
       ],
-      "targets": [{ "expr": "topk(20, adguard_top_blocked_domains)", "legendFormat": "{{domain}}", "refId": "A", "instant": true }]
+      "targets": [
+        {
+          "expr": "topk(20, adguard_top_blocked_domains)",
+          "legendFormat": "{{domain}}",
+          "refId": "A",
+          "instant": true
+        }
+      ]
     },
     {
       "id": 10,
       "type": "table",
       "title": "Top Clients",
-      "gridPos": { "x": 16, "y": 12, "w": 8, "h": 10 },
-      "datasource": { "type": "prometheus", "uid": "${datasource}" },
-      "options": { "sortBy": [{ "displayName": "Queries", "desc": true }] },
-      "fieldConfig": { "defaults": { "custom": { "align": "left" } } },
+      "gridPos": {
+        "x": 16,
+        "y": 12,
+        "w": 8,
+        "h": 10
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "options": {
+        "sortBy": [
+          {
+            "displayName": "Queries",
+            "desc": true
+          }
+        ]
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        }
+      },
       "transformations": [
-        { "id": "labelsToFields", "options": { "valueLabel": "client" } },
-        { "id": "organize", "options": { "excludeByName": { "Time": true, "instance": true }, "renameByName": { "client": "Client", "Value": "Queries" } } }
+        {
+          "id": "labelsToFields",
+          "options": {
+            "valueLabel": "client"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "instance": true
+            },
+            "renameByName": {
+              "client": "Client",
+              "Value": "Queries"
+            }
+          }
+        }
       ],
-      "targets": [{ "expr": "topk(20, adguard_top_clients)", "legendFormat": "{{client}}", "refId": "A", "instant": true }]
+      "targets": [
+        {
+          "expr": "topk(20, adguard_top_clients)",
+          "legendFormat": "{{client}}",
+          "refId": "A",
+          "instant": true
+        }
+      ]
     }
   ],
   "templating": {
